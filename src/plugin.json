@@ -1,0 +1,311 @@
+{
+  "Id": "f4200bd2-291c-4214-a125-a1a6c26c5805",
+  "Name": "Obsidian Quick Capture",
+  "Author": "Archetype444",
+  "Version": "1.0.0",
+  "MinWoxVersion": "2.4.2",
+  "Runtime": "NODEJS",
+  "Description": "Capture logs, text and tasks into daily notes; search note titles and contents. Optional TaskNotes integration adds native tasks and natural-language parsing.",
+  "Icon": "relative:icon.svg",
+  "TriggerKeywords": [
+    "t",
+    "td",
+    "a",
+    "l",
+    "o"
+  ],
+  "SupportedOS": [
+    "Windows"
+  ],
+  "Features": [
+    {
+      "Name": "ignoreAutoScore"
+    }
+  ],
+  "QueryRequirements": {
+    "AnyQuery": [
+      {
+        "SettingKey": "vaultPath",
+        "Message": "Choose your Obsidian vault folder."
+      }
+    ]
+  },
+  "SettingDefinitions": [
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "vaultPath",
+        "Label": "Vault folder",
+        "DefaultValue": "",
+        "Tooltip": "Full path to your vault, such as C:\\Users\\You\\Documents\\My Vault. Not the daily-note folder.",
+        "Style": {
+          "Width": 550
+        },
+        "Validators": [
+          {
+            "Type": "not_empty",
+            "Value": {}
+          }
+        ]
+      },
+      "IsPlatformSpecific": true
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "configFolder",
+        "Label": "Obsidian config folder",
+        "DefaultValue": ".obsidian",
+        "Tooltip": "Relative to the vault. Usually .obsidian.",
+        "Style": {
+          "Width": 550
+        }
+      },
+      "IsPlatformSpecific": true
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "dailyRoot",
+        "Label": "Daily-note base folder",
+        "DefaultValue": "333/daily life",
+        "Tooltip": "Relative to the vault.",
+        "Style": {
+          "Width": 550
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "dailyFolder",
+        "Label": "Monthly folder format",
+        "DefaultValue": "MMMM YYYY",
+        "Tooltip": "English names; e.g. September 2026. Tokens: YYYY, MMMM, MM, DD, dddd; [literal text].",
+        "Style": {
+          "Width": 550
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "dailyName",
+        "Label": "Daily filename format",
+        "DefaultValue": "DD-MM-YYYY-dddd",
+        "Tooltip": "Without .md; e.g. 20-09-2026-Sunday.",
+        "Style": {
+          "Width": 550
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "taskPreview",
+        "Label": "Show TaskNotes parsing under the task",
+        "DefaultValue": "true",
+        "Tooltip": "Preview only. Enter always creates; no required form."
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "searchLimit",
+        "Label": "Results per search group",
+        "DefaultValue": "40",
+        "Tooltip": "Between 5 and 200. Titles always rank above contents.",
+        "Style": {
+          "Width": 550
+        }
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "notifySuccess",
+        "Label": "Notify after successful capture",
+        "DefaultValue": "false"
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "taskBackend",
+        "Label": "Task creation",
+        "DefaultValue": "markdown",
+        "Tooltip": "",
+        "Options": [
+          {
+            "Label": "Markdown checkbox in daily note",
+            "Value": "markdown"
+          },
+          {
+            "Label": "TaskNotes (optional)",
+            "Value": "tasknotes"
+          }
+        ]
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "defaultProject",
+        "Label": "Project for td",
+        "DefaultValue": "t",
+        "Tooltip": "Markdown: adds a note link. TaskNotes: uses its configured native project trigger."
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "appendMode",
+        "Label": "Append behaviour",
+        "DefaultValue": "continue",
+        "Tooltip": "",
+        "Options": [
+          {
+            "Label": "Continue final list when present",
+            "Value": "continue"
+          },
+          {
+            "Label": "Always start a paragraph",
+            "Value": "paragraph"
+          }
+        ]
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "logTimeFormat",
+        "Label": "Log time format",
+        "DefaultValue": "HH:mm",
+        "Tooltip": "Tokens: HH, mm; other date-format tokens also work."
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "logHeading",
+        "Label": "Log heading level",
+        "DefaultValue": "6",
+        "Tooltip": "",
+        "Options": [
+          {
+            "Label": "1",
+            "Value": "1"
+          },
+          {
+            "Label": "2",
+            "Value": "2"
+          },
+          {
+            "Label": "3",
+            "Value": "3"
+          },
+          {
+            "Label": "4",
+            "Value": "4"
+          },
+          {
+            "Label": "5",
+            "Value": "5"
+          },
+          {
+            "Label": "6",
+            "Value": "6"
+          }
+        ]
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "logIndent",
+        "Label": "Log indent",
+        "DefaultValue": "tab",
+        "Tooltip": "",
+        "Options": [
+          {
+            "Label": "Tab",
+            "Value": "tab"
+          },
+          {
+            "Label": "Four spaces",
+            "Value": "spaces"
+          }
+        ]
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "paragraphGap",
+        "Label": "Blank lines between paragraphs and log blocks",
+        "DefaultValue": "1",
+        "Tooltip": "0 to 5."
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "newNoteTemplate",
+        "Label": "Initial text for new daily notes",
+        "DefaultValue": "",
+        "Tooltip": "Optional; {date} uses daily filename format. Use literal \\n for line breaks."
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "createDaily",
+        "Label": "Automatically create daily notes and folders",
+        "DefaultValue": "true"
+      },
+      "IsPlatformSpecific": false
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "taskNotesTokenFile",
+        "Label": "Private TaskNotes token file",
+        "DefaultValue": "",
+        "Tooltip": "Optional absolute path to a one-line UTF-8 token file OUTSIDE your vault. Its contents are never copied into Wox settings."
+      },
+      "IsPlatformSpecific": true
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "taskNotesTokenEnv",
+        "Label": "TaskNotes token environment variable",
+        "DefaultValue": "OQC_TASKNOTES_TOKEN",
+        "Tooltip": "Optional. Takes precedence over token file. Restart Wox after changing the variable."
+      },
+      "IsPlatformSpecific": true
+    },
+    {
+      "Type": "label",
+      "Value": {
+        "Content": "TaskNotes is optional. Keep Obsidian open and enable its HTTP API for native tasks. Token sources: environment variable, private file, legacy v4 data.json. Do not put secrets in synced settings. Capture and search work with Obsidian closed."
+      }
+    }
+  ],
+  "Entry": "index.js",
+  "Website": "https://github.com/Archetype444/Obsidian-Quick-Capture"
+}

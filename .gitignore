@@ -1,0 +1,10 @@
+dist/
+package-check/
+tests/fixture-*/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+*token*.txt
