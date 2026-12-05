@@ -4,6 +4,22 @@ Capture into your Obsidian vault from Wox: timestamped logs, text, tasks, and no
 
 Obsidian can be closed for normal capture and search. **TaskNotes is an optional extra** for native task notes and natural-language parsing.
 
+## Screenshots
+
+Log capture in Wox:
+
+![Log capture in Wox](https://raw.githubusercontent.com/Archetype444/Obsidian-Quick-Capture/main/screenshots/log-capture.png)
+
+Append capture in Wox:
+
+![Append capture in Wox](https://raw.githubusercontent.com/Archetype444/Obsidian-Quick-Capture/main/screenshots/append-capture.png)
+
+The resulting daily note in Obsidian:
+
+![Daily note with a timestamped log and appended bullet](https://raw.githubusercontent.com/Archetype444/Obsidian-Quick-Capture/main/screenshots/daily-note-result.png)
+
+These demonstration screenshots were supplied and approved for public publication by the maintainer. The two Wox launcher images are available for the plugin store listing.
+
 ## Install
 
 Download `ObsidianQuickCapture-v1.0.0.wox` from Releases, open it with Wox and choose Install. Then set **Wox Settings → Plugins → Obsidian Quick Capture → Vault folder** to your own vault. The default is empty: no personal vault path is distributed.

@@ -16,6 +16,10 @@ This plugin runs with the same filesystem privileges as Wox. The selected vault,
 - The release packager uses an explicit file list. It never includes a vault, screenshots, local settings, token files, build tools or test fixtures.
 - Source and tests contain synthetic fixtures only. The daily-folder layout is a configurable published default, not an absolute user path.
 
+## Public demonstration screenshots
+
+The images in `screenshots/` were supplied by the maintainer and explicitly approved for publication. They show Wox log/append capture and the resulting Obsidian note. They contain the demonstration note text visible in those images; no API token or account credential is shown. Publishing these selected demonstrations does not enable any automatic screenshot or vault upload in the plugin.
+
 ## Known boundaries
 
 Concurrent external editing may cause conflicting updates; use vault backups. A malicious local process with access to the vault may race filesystem validation; path checks cannot fully defend against an attacker with the same OS account. A malicious process impersonating TaskNotes can answer a health request; use a trusted local environment and private API token. TaskNotes, Wox and Obsidian can independently sync or transmit data according to their own configurations.
