@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '20'
       - name: Regression and security checks
-        run: node --test tests/plugin.test.cjs
+        run: node --test tests/plugin.test.cjs tests/release.test.cjs
   package:
     needs: test
     runs-on: ubuntu-latest
@@ -33,7 +33,7 @@ jobs:
       - name: Package and verify extracted artifact
         run: |
           python tools/package.py
-          python -c "import zipfile; zipfile.ZipFile('dist/ObsidianQuickCapture-v1.0.0.wox').extractall('package-check')"
+          python -c "import zipfile; zipfile.ZipFile('dist/ObsidianQuickCapture.wox').extractall('package-check')"
           OQC_TEST_ENTRY=package-check/index.js node --test tests/plugin.test.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

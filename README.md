@@ -22,7 +22,7 @@ These demonstration screenshots were supplied and approved for public publicatio
 
 ## Install
 
-Download `ObsidianQuickCapture-v1.0.0.wox` from Releases, open it with Wox and choose Install. Then set **Wox Settings → Plugins → Obsidian Quick Capture → Vault folder** to your own vault. The default is empty: no personal vault path is distributed.
+Download `ObsidianQuickCapture.wox` from Releases, open it with Wox and choose Install. Then set **Wox Settings → Plugins → Obsidian Quick Capture → Vault folder** to your own vault. The default is empty: no personal vault path is distributed.
 
 This is a separate plugin with ID `f4200bd2-291c-4214-a125-a1a6c26c5805`. It does not inherit or replace TaskNotes Capture settings. Disable the old capture plugin before enabling overlapping `t`, `td`, `l`, `a`, `o` keywords. Other plugins can remain installed. Wox packages do not use application signing keys; the distinct plugin UUID provides the separate identity. No private signing key is embedded or distributed.
 
@@ -104,6 +104,6 @@ node --test tests/plugin.test.cjs
 python tools/package.py
 ```
 
-On Windows, `python` may be `py -3`; on other platforms it may be `python3`. The deterministic `.wox` and SHA-256 file are written under `dist/`. GitHub Actions runs the suite on Windows and Linux, packages the same source, and publishes the 1.0.0 asset after a successful main-branch build. Release assets are not overwritten. Bump the version for a changed release.
+On Windows, `python` may be `py -3`; on other platforms it may be `python3`. The deterministic `.wox` and SHA-256 files are written under `dist/`. The store uses the stable filename `ObsidianQuickCapture.wox` through `https://github.com/Archetype444/Obsidian-Quick-Capture/releases/latest/download/ObsidianQuickCapture.wox`; this name is retained across releases. Versioned downloads remain available. GitHub Actions runs the suite on Windows and Linux, packages the same source, and publishes the 1.0.0 asset after a successful main-branch build. Release assets are not overwritten. Bump the version for a changed release.
 
 The tests cover the host callbacks and file/HTTP behavior. A live Wox UI and the user's real TaskNotes installation are not present in the development environment; manual end-to-end verification remains necessary. The tests do not prove the absence of all vulnerabilities.
