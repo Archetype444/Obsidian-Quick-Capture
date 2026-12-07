@@ -1,6 +1,6 @@
 # Obsidian Quick Capture
 
-Capture into your Obsidian vault from Wox: timestamped logs, text, tasks, and note search. Free and open source under the MIT licence. Windows, Wox 2.4.2+ and Node.js 20+.
+Capture into your Obsidian vault from Wox: timestamped logs, text, tasks, and note search. Free and open source under the MIT licence. Windows, Wox 2.4.2+ and Node.js 22+ (24 LTS recommended).
 
 Obsidian can be closed for normal capture and search. **TaskNotes is an optional extra** for native task notes and natural-language parsing.
 

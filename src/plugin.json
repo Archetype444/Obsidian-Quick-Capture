@@ -2,7 +2,7 @@
   "Id": "f4200bd2-291c-4214-a125-a1a6c26c5805",
   "Name": "Obsidian Quick Capture",
   "Author": "Archetype444",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "MinWoxVersion": "2.4.2",
   "Runtime": "NODEJS",
   "Description": "Capture logs, text and tasks into daily notes; search note titles and contents. Optional TaskNotes integration adds native tasks and natural-language parsing.",

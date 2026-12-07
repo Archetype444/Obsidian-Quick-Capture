@@ -8,3 +8,15 @@ __pycache__/
 .env
 .env.*
 *token*.txt
+
+# Private security tooling and reports are never release inputs.
+.security-local/
+*.sarif
+*-gitleaks.json
+*-semgrep.json
+*-bandit.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.bak

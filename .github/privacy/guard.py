@@ -72,8 +72,8 @@ def check_objects(tips):
 def staged():
     for kind in ('GIT_AUTHOR_IDENT', 'GIT_COMMITTER_IDENT'):
         identity = git('var', kind)
-        email = re.search(rb'<([^>]+)>', identity)
-        if not email or email[1].decode().lower() != NOREPLY.lower():
+        match = re.match(rb'([^<]+) <([^>]+)> ', identity)
+        if not match or match[1].decode() != OWNER or match[2].decode().lower() != NOREPLY.lower():
             print('PRIVACY BLOCK: configure the repository noreply identity with setup.py before committing.', file=sys.stderr)
             return False
     paths = git('diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z').split(b'\0')

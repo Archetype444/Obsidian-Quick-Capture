@@ -91,6 +91,38 @@ async function prepareNote(root, relative) {
   return file
 }
 
+// Parse note-controlled Markdown delimiters without dynamic or suffix-backtracking regexes.
+function closesFence(line, fence) {
+  let i = 0
+  while (line[i] === ' ' || line[i] === '\t') i++
+  const start = i
+  while (line[i] === fence[0]) i++
+  return i - start >= fence.length && !line.slice(i).trim()
+}
+
+function horizontalRule(line) {
+  let marker = '', count = 0
+  for (const char of line) {
+    if (char === ' ' || char === '\t') continue
+    if (!marker) { if (!'-*_'.includes(char)) return false; marker = char }
+    if (char !== marker) return false
+    count++
+  }
+  return count >= 3
+}
+
+function trailingLineBreaks(text) {
+  let i = text.length, start = i
+  while (i > 0) {
+    while (text[i - 1] === ' ' || text[i - 1] === '\t') i--
+    if (text[i - 1] !== '\n') break
+    i--
+    if (text[i - 1] === '\r') i--
+    start = i
+  }
+  return text.slice(start)
+}
+
 // Follow the final Markdown list, respecting indentation, paragraphs, frontmatter
 // and fenced code. Captures never rewrite the existing note to continue a list.
 function appendListContext(existing) {
@@ -107,14 +139,14 @@ function appendListContext(existing) {
       continue
     }
     if (fence) {
-      if (new RegExp('^[ \\t]*' + fence[0] + '{' + fence.length + ',}\\s*$').test(line)) fence = null
+      if (closesFence(line, fence)) fence = null
       stack = []
       continue
     }
     const openingFence = line.match(/^[ \t]*(`{3,}|~{3,})/)
     if (openingFence) { fence = openingFence[1]; stack = []; continue }
     if (!line.trim()) { blank = true; continue }
-    if (/^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/.test(line) || /^ {0,3}#{1,6}\s/.test(line)) {
+    if (horizontalRule(line) || /^ {0,3}#{1,6}\s/.test(line)) {
       stack = []; blank = false; continue
     }
     const item = line.match(/^([ \t]*)([-*+]|\d+[.)])(?:[ \t]+(.*)|$)/)
@@ -173,7 +205,7 @@ async function appendCapture(root, relative, text, mode, date = new Date(), sett
         ? '- ' + '#'.repeat(level) + ' ' + dateFormat(date, settings.logTimeFormat || 'HH:mm') + '\n' + indent + '- ' + content.replace(/\n/g, '\n' + indent + '  ')
         : mode === 'task' ? '- [ ] ' + content.replace(/\n/g, '\n      ')
         : prefix + content.replace(/\n/g, '\n' + continuation)
-      const trailing = existing.match(/(?:\r?\n[\t ]*)*$/)?.[0] || ''
+      const trailing = trailingLineBreaks(existing)
       const count = (trailing.match(/\n/g) || []).length
       const hasContent = existing.replace(/^\uFEFF/, '').trim().length > 0
       const targetBreaks = list || mode === 'task' ? 1 : 1 + Math.min(5, Math.max(0, Number(settings.paragraphGap) || 0))
@@ -543,6 +575,7 @@ class ObsidianQuickCapture {
   }
 
   async init(ctx, params) {
+    if (Number(process.versions.node.split('.')[0]) < 22) throw new Error('Obsidian Quick Capture requires Node.js 22 or newer; Node.js 24 LTS is recommended.')
     this.api = params.API
     for (const key of Object.keys(DEFAULTS)) {
       const value = await this.api.GetSetting(ctx, key)
@@ -761,5 +794,5 @@ if (!isMainThread && workerData?.taskNotesSearch) {
   searchWorker().catch(error => { throw error })
 } else {
   module.exports.plugin = new ObsidianQuickCapture()
-  module.exports.testing = { readTaskNotesToken, DEFAULTS, ObsidianQuickCapture, TaskNotesClient, TaskNotesError, VaultSearch, appendCapture, dateFormat, dailyRelative, vaultRoot, joinInside, matchScore, editDistance, obsidianURI, taskSummary, readPassages }
+  module.exports.testing = { closesFence, horizontalRule, trailingLineBreaks, readTaskNotesToken, DEFAULTS, ObsidianQuickCapture, TaskNotesClient, TaskNotesError, VaultSearch, appendCapture, dateFormat, dailyRelative, vaultRoot, joinInside, matchScore, editDistance, obsidianURI, taskSummary, readPassages }
 }

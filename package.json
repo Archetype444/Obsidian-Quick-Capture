@@ -1,1 +1,14 @@
-{"name":"wox-plugin-obsidian-quick-capture","version":"1.0.0","private":true,"type":"commonjs","license":"MIT","engines":{"node":">=20"},"scripts":{"test":"node --test tests/plugin.test.cjs tests/release.test.cjs","package":"python tools/package.py"}}
+{
+  "name": "wox-plugin-obsidian-quick-capture",
+  "version": "1.0.1",
+  "private": true,
+  "type": "commonjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/plugin.test.cjs tests/release.test.cjs",
+    "package": "python tools/package.py"
+  }
+}

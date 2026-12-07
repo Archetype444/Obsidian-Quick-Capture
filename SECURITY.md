@@ -28,4 +28,10 @@ A successful test suite is evidence for those checks, not a guarantee that no vu
 
 ## Reporting
 
-Report non-sensitive defects through repository issues. Do not publish vault content, API tokens, token files or private logs. For a suspected sensitive vulnerability, first ask the maintainer in a public issue for a private reporting channel without posting exploit secrets or personal data.
+Report non-sensitive defects through repository issues. Do not publish vault content, API tokens, token files or private logs. Use GitHub's private vulnerability reporting on this repository's Security page for sensitive vulnerabilities.
+
+## Maintainer publication checks
+
+Run `.github/privacy/setup.py` in each new checkout before committing. It installs the repository's noreply identity, persistent hooks in Git's private directory, and a checksum-verified Gitleaks scanner. Missing tooling or a failed check blocks publication. The hooks inspect full reachable history as well as staged changes, and remain installed when switching branches. Other contributors keep their attribution.
+
+Run `python3 .git/privacy/secret_gate.py all`, the regression tests, dependency audit and `python3 tools/check_release.py` before publishing. Release scans inspect the actual allowlisted archive members; a clean source tree alone is not sufficient. See `docs/security-review.md` for the reviewed attack surface, scanner findings and validation limits. CI provides an additional gate after these local checks.
