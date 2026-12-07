@@ -4,6 +4,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish or complete the checked version release
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 jobs:
@@ -89,7 +95,9 @@ jobs:
           path: dist/*
           if-no-files-found: error
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish_release)
     needs: package
     runs-on: ubuntu-latest
     permissions:

@@ -33,6 +33,6 @@ These tools are maintainer utilities, absent from the `.wox` runtime. A compromi
 
 ## Ongoing gates and limits
 
-Pinned GitHub Actions run regression tests on Windows and Linux, full-history privacy/secret checks, the locked dependency audit and CodeQL. CodeQL receives only the permissions needed to report code-security results. Release publishing runs only after those jobs pass. Branch rules must require privacy/security checks and block deletion and force pushes, with changes reviewed through pull requests.
+Pinned GitHub Actions run regression tests on Windows and Linux, full-history privacy/secret checks, the locked dependency audit and CodeQL. CodeQL receives only the permissions needed to report code-security results. Release publishing runs only after those jobs pass, on a default-branch push or an explicit maintainer workflow dispatch with publication selected. Pull-request runs cannot publish releases. Branch rules must require privacy/security checks and block deletion and force pushes, with changes reviewed through pull requests.
 
 GitHub security features and account email privacy are separate service settings and must be verified in the service. They are not established merely by committing this document. CI runs after upload and never replaces local publication checks. No scanner detects every possible secret, every form of identifying information or every software defect. A live Windows Wox/Obsidian/TaskNotes session was not available for this review; host API, filesystem and HTTP behavior are covered by automated fixtures.
