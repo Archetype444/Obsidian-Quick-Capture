@@ -83,7 +83,7 @@ jobs:
           OQC_TEST_ENTRY=package-check/index.js node --test tests/plugin.test.cjs
           python3 .github/privacy/setup.py
           python3 tools/check_release.py
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: obsidian-quick-capture
           path: dist/*
